@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block page_title %}
+  Something went wrong
+{% endblock %}
+
+{% block content %}
+<h1>404 - Page not found!</h1>
+<h2>
+  We could not find {{ page }} page!
+</h2>
+<p>Please go back to our
+  <a href={% url 'month-index' %}>Main page</a>
+</p>
+{% endblock %}

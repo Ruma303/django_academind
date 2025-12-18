@@ -1,5 +1,5 @@
 from django.shortcuts import render
-from django.http import HttpResponse, HttpResponseNotFound, HttpResponseRedirect
+from django.http import HttpResponse, HttpResponseNotFound, HttpResponseRedirect, Http404
 from django.urls import reverse
 from django.template.loader import render_to_string
 
@@ -28,12 +28,12 @@ def index(req):
 def month(request, month):
     try:
         challenge_text = monthly_challenges[month.lower()]
-        return render(request, "challenges/challenges.html", {
+        return render(request, "challenges/challenge.html", {
             "text": challenge_text,
             "month_name": month
         })
     except:
-        return HttpResponseNotFound(f"<h1>{month} is not a valid value!<h1>")
+      raise Http404("Month not found")
 
 
 def month_by_number(request, month):
