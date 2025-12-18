@@ -1,6 +1,7 @@
 from django.shortcuts import render
 from django.http import HttpResponse, HttpResponseNotFound, HttpResponseRedirect
 from django.urls import reverse
+from django.template.loader import render_to_string
 
 monthly_challenges = {
     "jan": "Write a function to calculate the sum of all numbers in a list",
@@ -14,32 +15,25 @@ monthly_challenges = {
     "sep": "Implement a data structure",
     "oct": "Write a blog post about a programming topic",
     "nov": "Participate in a coding challenge",
-    "dec": "Review a colleague's code",
+    "dec": None,
 }
 
 
 def index(req):
     list_items = ""
     months = list(monthly_challenges.keys())
-
-    for month in months:
-        capitalized_months = month.capitalize()
-        month_path = reverse("month-challenge", args=[month])
-        list_items += f'<li><a href="{month_path}">{capitalized_months}</a></li>'
-        response_data = f"<ul>{list_items}</ul>"
-    return HttpResponse(response_data)
+    return render(req, "challenges/index.html", {"months": months})
 
 
 def month(request, month):
-    if isinstance(month, str):
-        try:
-            challenge_text = monthly_challenges[month.lower()]
-            response = f"<h1>{challenge_text}<h1>"
-            return HttpResponse(f"{month.capitalize()} works!")
-        except:
-            return HttpResponseNotFound(f"<h1>{month} is not a valid value!<h1>")
-    else:
-        return HttpResponse(f"<h1>{month} is not supported!<h1>")
+    try:
+        challenge_text = monthly_challenges[month.lower()]
+        return render(request, "challenges/challenges.html", {
+            "text": challenge_text,
+            "month_name": month
+        })
+    except:
+        return HttpResponseNotFound(f"<h1>{month} is not a valid value!<h1>")
 
 
 def month_by_number(request, month):
